@@ -1,4 +1,24 @@
+# Local notes and Minecraft test server
 notes/
 server/
+
+# Generated Gradle files and compiled output
+.gradle/
+build/
 bin/
+out/
+*.class
+
+# Generated Java language-server and IDE files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# Local editor exports, logs, and operating-system files
+/VARIABLES.md
 nvim.log
+.DS_Store
+*.swp
+*.swo

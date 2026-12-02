@@ -15,6 +15,10 @@ to a custom-made one or to a standard one (in ealy versions)
 - [ ] Biome has custom elements
 - [ ] Biome activation animations
 
+## License
+* **Code:** All source code in this repository is licensed under the [MIT License](LICENSE).
+* **Artwork & Assets:** All textures, models, icons, logos, sounds, and other media files (located in `/assets` and `/resources`) are **All Rights Reserved**. You may not copy, modify, redistribute, or use these assets in other projects without explicit written permission.
+
 ## Version log
 A log of versions and their changes, etc.
 

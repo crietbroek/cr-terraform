@@ -21,14 +21,14 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-public final class TerraFormPlugin extends JavaPlugin {
-    private BiomeWandItem wands;
+public final class TerraformPlugin extends JavaPlugin {
+    private TerraWandItem wands;
     private Registry<Biome> biomes;
 
     @Override
     public void onEnable() {
         biomes = RegistryAccess.registryAccess().getRegistry(RegistryKey.BIOME);
-        wands = new BiomeWandItem(this);
+        wands = new TerraWandItem(this);
 
         getServer()
                 .getPluginManager()

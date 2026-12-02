@@ -15,11 +15,11 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
 
-public final class BiomeWandItem {
+public final class TerraWandItem {
     private final NamespacedKey wandKey;
     private final NamespacedKey biomeKey;
 
-    public BiomeWandItem(JavaPlugin plugin) {
+    public TerraWandItem(JavaPlugin plugin) {
         wandKey = new NamespacedKey(plugin, "terra_wand");
         biomeKey = new NamespacedKey(plugin, "target_biome");
     }

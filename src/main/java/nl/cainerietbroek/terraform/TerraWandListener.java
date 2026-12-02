@@ -20,18 +20,19 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 public final class TerraWandListener implements Listener {
     private static final long COOLDOWN_NANOS = 1_000_000_000L;
 
-    private final BiomeWandItem wands;
+    private final TerraWandItem wands;
     private final TerraPainter painter;
     private final Registry<Biome> biomes;
     private final Map<UUID, Long> lastUses = new HashMap<>();
 
-    public BiomeWandListener(BiomeWandItem wands, TerraPainter painter, Registry<Biome> biomes) {
+    public TerraWandListener(TerraWandItem wands, TerraPainter painter, Registry<Biome> biomes) {
         this.wands = wands;
         this.painter = painter;
         this.biomes = biomes;

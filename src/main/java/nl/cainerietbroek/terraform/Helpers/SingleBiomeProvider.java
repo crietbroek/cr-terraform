@@ -1,6 +1,6 @@
 // created by Caine Rietbroek on 2026-12-02 at 23:09
 // 905263
-package nl.cainerietbroek.terraform;
+package nl.cainerietbroek.terraform.Helpers;
 
 import org.bukkit.block.Biome;
 import org.bukkit.generator.BiomeProvider;

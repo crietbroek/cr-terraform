@@ -15,8 +15,8 @@ A log of versions and their changes, etc.
 **Server admin** can get an item that changes the biome data of an area of 10 blocks around them. This is only *biome data* and does not replace blocks. 
 
 ## Milestones
-[ ] 10x10 radius around player is turned into biome
-[ ] Biome dynamically changes depending on current biome
-[ ] Biome contains custom elements
-[ ] Biome has custom elements
-[ ] Biome activation animations
+- [ ] 10x10 radius around player is turned into biome
+- [ ] Biome dynamically changes depending on current biome
+- [ ] Biome contains custom elements
+- [ ] Biome has custom elements
+- [ ] Biome activation animations

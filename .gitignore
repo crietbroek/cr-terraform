@@ -17,7 +17,6 @@ out/
 *.iml
 
 # Local editor exports, logs, and operating-system files
-/VARIABLES.md
 nvim.log
 .DS_Store
 *.swp

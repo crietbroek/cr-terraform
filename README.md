@@ -1,6 +1,5 @@
 # CR Terraform
 This is a collaboration between CRTechnologies, QK and JK. 
-All code in this repository is proprietary.
 
 ## Idea
 The idea of the plugin is to make the player be able to 

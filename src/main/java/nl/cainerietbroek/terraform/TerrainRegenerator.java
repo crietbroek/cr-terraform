@@ -96,7 +96,7 @@ public final class TerrainRegenerator implements AutoCloseable {
             template = worlds.target(destination, target);
             baseline = worlds.baseline(destination);
         } catch (java.io.IOException exception) {
-            throw new IllegalStateException("Could not read/write tempalte metadata", exception);
+            throw new IllegalStateException("Could not read/write template metadata", exception);
         }
 
         Location safe = centre.clone().add(TerrainSelection.RADIUS + 6, 0, 0);
@@ -203,7 +203,7 @@ public final class TerrainRegenerator implements AutoCloseable {
         private Job(
                 World destination,
                 World baseline,
-                World tempalte,
+                World template,
                 TerrainSelection selection,
                 Biome target) {
             this.destination = destination;
@@ -215,13 +215,13 @@ public final class TerrainRegenerator implements AutoCloseable {
             history = new TerrainReferences(plugin, destination);
             columns = selection.columns();
             minY = destination.getMinHeight();
-            height = destination.getMaxHeight();
-            totalPositions = columns.size();
+            height = destination.getMaxHeight() - minY;
+            totalPositions = columns.size() * height;
             replacements = new BlockData[totalPositions];
 
             for (TerrainSelection.ChunkPosition position : selection.chunksWithHalo()) {
                 loads.add(new Load(baseline, position));
-                loads.add(new Load(tempalte, position));
+                loads.add(new Load(template, position));
             }
             for (TerrainSelection.ChunkPosition position : selection.chunks()) {
                 loads.add(new Load(destination, position));
@@ -348,8 +348,8 @@ public final class TerrainRegenerator implements AutoCloseable {
                 protectBlockEntityColumns(original);
 
                 generated.put(position, source.getChunkSnapshot(false, false, false));
-                baselineSnapshots.put(position, source.getChunkSnapshot(false, false, false));
-                originals.put(position, source.getChunkSnapshot(false, true, false));
+                baselineSnapshots.put(position, original.getChunkSnapshot(false, false, false));
+                originals.put(position, before.getChunkSnapshot(false, true, false));
 
                 references.put(position, history.load(before));
             }
@@ -461,6 +461,20 @@ public final class TerrainRegenerator implements AutoCloseable {
             for (TerrainSelection.ChunkPosition position : selection.chunks()) {
                 destination.refreshChunk(position.x(), position.z());
             }
+        }
+
+        private void fail(Throwable error) {
+            try {
+                rollback();
+            } catch (Exception rollbackError) {
+                error.addSuppressed(rollbackError);
+                plugin.getLogger()
+                        .log(
+                                Level.SEVERE,
+                                "Rollback failed. Restore the test-world backup.",
+                                rollbackError);
+            }
+            finish(error);
         }
 
         private void finish(Throwable error) {

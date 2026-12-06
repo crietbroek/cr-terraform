@@ -15,6 +15,28 @@ The idea of the plugin is to make the player be able to create an area around th
 * **Code:** All source code in this repository is licensed under the [MIT License](LICENSE).
 * **Artwork & Assets:** All textures, models, icons, logos, sounds, storylines, characters, languages, and other media files (located in `/assets` and `/resources`) are **All Rights Reserved**. You may not copy, modify, redistribute, or use these assets in other projects without explicit written permission.
 
+## Testing (or running locally)
+For testing, the reccommended (least technical) way is to use `Auto-MCS` which can be found here:
+[https://www.auto-mcs.com](https://www.auto-mcs.com)
+- Once in the app, make a new custom server and select Paper as the server type.
+- Select `26.3` as the version and create a fresh world
+- Make you can leave the `network settings` as-is
+- Make sure the gamemode is set to `CREATIVE`
+- Create the server
+- This will download Java on the first custom server and configure some things on the first run
+- Click `start server`
+- Go to `Add-ons` and click `import` to select the cr-terraform release (download [here](https://github.com/crietbroek/cr-terraform/releases/latest)) (or drag it into the window if the import button does nothing)
+- Wait for the green `[START]` terminal output in the app and type the following into the server terminal:
+```bash
+op <Username>
+```
+- Where `<Username>` is your username, case sensitive. This makes you the operator of the local server, making sure you can run the plugin commands
+- Open `Minecraft` and **make sure it is version `26.3`!**
+- Name the server something easy to find (like `localhost`)
+- The server adress is `localhost`
+- Add the server and join it
+- You can now test the plugin (or play it locally)
+
 ## Version log
 A log of versions and their changes, etc.
 

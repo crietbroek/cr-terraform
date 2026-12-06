@@ -8,6 +8,8 @@ import io.papermc.paper.registry.RegistryKey;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
+import nl.cainerietbroek.terraform.Helpers.GenerationWorlds;
+
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.block.Biome;
@@ -24,21 +26,34 @@ import java.util.Objects;
 public final class TerraformPlugin extends JavaPlugin {
     private TerraWandItem wands;
     private Registry<Biome> biomes;
+    private GenerationWorlds generationWorlds;
+    private TerrainRegenerator terrain;
 
     @Override
     public void onEnable() {
         biomes = RegistryAccess.registryAccess().getRegistry(RegistryKey.BIOME);
         wands = new TerraWandItem(this);
+        generationWorlds = new GenerationWorlds(this);
+        terrain = new TerrainRegenerator(this, generationWorlds);
 
         getServer()
                 .getPluginManager()
-                .registerEvents(new TerraWandListener(wands, new TerraPainter(), biomes), this);
-
+                .registerEvents(new TerraWandListener(wands, terrain, biomes), this);
         PluginCommand command =
                 Objects.requireNonNull(
                         getCommand("terrawand"), "Terrawand is missing from plugin.yml");
         command.setExecutor(this);
         command.setTabCompleter(this);
+    }
+
+    @Override
+    public void onDisable() {
+        if (terrain != null) {
+            terrain.close();
+        }
+        if (generationWorlds != null) {
+            generationWorlds.close();
+        }
     }
 
     @Override

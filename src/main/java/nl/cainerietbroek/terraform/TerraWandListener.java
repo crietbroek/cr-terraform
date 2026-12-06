@@ -16,8 +16,12 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
 import java.util.HashMap;
@@ -28,44 +32,43 @@ public final class TerraWandListener implements Listener {
     private static final long COOLDOWN_NANOS = 1_000_000_000L;
 
     private final TerraWandItem wands;
-    private final TerraPainter painter;
+    private final TerrainRegenerator terrain;
     private final Registry<Biome> biomes;
     private final Map<UUID, Long> lastUses = new HashMap<>();
 
-    public TerraWandListener(TerraWandItem wands, TerraPainter painter, Registry<Biome> biomes) {
+    public TerraWandListener(
+            TerraWandItem wands, TerrainRegenerator terrain, Registry<Biome> biomes) {
         this.wands = wands;
-        this.painter = painter;
+        this.terrain = terrain;
         this.biomes = biomes;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onInteract(PlayerInteractEvent event) {
+        Block clicked = event.getClickedBlock();
+        if (clicked != null && terrain.isReserved(clicked.getLocation())) {
+            event.setUseInteractedBlock(Event.Result.DENY);
+            event.setUseItemInHand(Event.Result.DENY);
+            return;
+        }
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK
                 || event.getHand() != EquipmentSlot.HAND) {
             return;
         }
 
         NamespacedKey targetKey = wands.targetOf(event.getItem());
-        if (targetKey == null) {
-            return;
-        }
-
-        Block clicked = event.getClickedBlock();
-        if (clicked == null
+        if (targetKey == null
+                || clicked == null
                 || event.getBlockFace() != BlockFace.UP
                 || !clicked.getType().isSolid()) {
             return;
         }
 
-        // Stop normal block interaction
         event.setUseInteractedBlock(Event.Result.DENY);
         event.setUseItemInHand(Event.Result.DENY);
-
         Player player = event.getPlayer();
         if (!player.hasPermission("terraform.use")) {
-            player.sendMessage(
-                    Component.text(
-                            "You do not have permission to wiggle the wand", NamedTextColor.RED));
+            player.sendMessage(Component.text("Permission denied.", NamedTextColor.RED));
             return;
         }
 
@@ -78,26 +81,71 @@ public final class TerraWandListener implements Listener {
         Biome target = biomes.get(targetKey);
         if (target == null) {
             player.sendMessage(
-                    Component.text("This wands biome is no longer available", NamedTextColor.RED));
+                    Component.text("This wand's biome is unavailable", NamedTextColor.RED));
             return;
         }
 
         try {
-            int changed = painter.paint(player.getLocation(), target);
+            var future = terrain.regenerate(player, target);
             lastUses.put(player.getUniqueId(), now);
-
-            String message =
-                    changed == 0
-                            ? "This area already has the selected biome"
-                            : "Changed the nearby biome to " + targetKey + ".";
-
-            player.sendMessage(Component.text(message, NamedTextColor.GREEN));
-        } catch (IllegalStateException exception) {
-            player.sendMessage(Component.text(exception.getMessage(), NamedTextColor.RED));
+            player.sendMessage(
+                    Component.text("Generating terrain...", NamedTextColor.LIGHT_PURPLE));
+            future.whenComplete((result, error) -> {
+                if (!player.isOnline()) {
+                    return;
+                }
+                if (error != null) {
+                    player.sendMessage(
+                            Component.text(
+                                    "Terrain generation failed: "
+                                            + error.getMessage()
+                                            + "Check the server log for rollback status",
+                                    NamedTextColor.RED));
+                } else {
+                    player.sendMessage(
+                            Component.text(
+                                    "Generated"
+                                            + targetKey
+                                            + ": "
+                                            + result.changedBlocks()
+                                            + " blocks changed, "
+                                            + result.preservedBlocks()
+                                            + " positions preserved, and "
+                                            + result.changedBiomeCells()
+                                            + " biome cells changed.",
+                                    NamedTextColor.GREEN));
+                }
+            });
+        } catch (RuntimeException exception) {
+            player.sendMessage(
+                    Component.text(
+                            "Cannot start terrain generation: " + exception.getMessage(),
+                            NamedTextColor.RED));
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onMove(PlayerMoveEvent event) {
+        if (terrain.isReserved(event.getTo())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onTeleport(PlayerTeleportEvent event) {
+        if (terrain.isReserved(event.getTo())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onBreak(BlockBreakEvent event) {
+        if (terrain.isReserved(event.getBlock().getLocation())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onQuit(PlayerQuitEvent event) {
         lastUses.remove(event.getPlayer().getUniqueId());
     }

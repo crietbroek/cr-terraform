@@ -5,6 +5,8 @@ package nl.cainerietbroek.terraform;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
+import nl.cainerietbroek.terraform.Helpers.GenerationWorlds;
+
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.block.Biome;

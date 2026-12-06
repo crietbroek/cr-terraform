@@ -10,8 +10,8 @@ to a custom-made one or to a standard one (in ealy versions)
 - [ ] 10x10 radius around player is turned into biome
 - [ ] Biome dynamically changes depending on current biome
 - [ ] Biome contains custom elements
-- [ ] Biome has custom elements
 - [ ] Biome activation animations
+- [ ] Story is finished
 
 ## License
 * **Code:** All source code in this repository is licensed under the [MIT License](LICENSE).

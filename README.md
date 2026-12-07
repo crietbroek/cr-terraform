@@ -20,7 +20,7 @@ For testing, the reccommended (least technical) way is to use `Auto-MCS` which c
 [https://www.auto-mcs.com](https://www.auto-mcs.com)
 - Once in the app, make a new custom server and select Paper as the server type.
 - Select `26.3` as the version and create a fresh world
-- Make you can leave the `network settings` as-is
+- You can leave the `network settings` as-is
 - Make sure the gamemode is set to `CREATIVE`
 - Create the server
 - This will download Java on the first custom server and configure some things on the first run
@@ -32,7 +32,7 @@ op <Username>
 ```
 - Where `<Username>` is your username, case sensitive. This makes you the operator of the local server, making sure you can run the plugin commands
 - Open `Minecraft` and **make sure it is version `26.3`!**
-- Name the server something easy to find (like `localhost`)
+- Name the server something easy to find (like `TestServer`)
 - The server adress is `localhost`
 - Add the server and join it
 - You can now test the plugin (or play it locally)

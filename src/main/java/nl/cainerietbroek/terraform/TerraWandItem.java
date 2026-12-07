@@ -25,7 +25,7 @@ public final class TerraWandItem {
     }
 
     public ItemStack create(NamespacedKey target) {
-        ItemStack item = new ItemStack(Material.BLACK_DYE);
+        ItemStack item = new ItemStack(Material.BLAZE_ROD);
         ItemMeta meta = item.getItemMeta();
 
         meta.displayName(
@@ -36,7 +36,9 @@ public final class TerraWandItem {
                         Component.text("Biome: " + target, NamedTextColor.GRAY)
                                 .decoration(TextDecoration.ITALIC, false),
                         Component.text(
-                                        "Right-click the ground. Radius: 10 blocks.",
+                                        "Right-click the ground. Radius: "
+                                                + TerraformSettings.RADIUS
+                                                + " blocks.",
                                         NamedTextColor.GRAY)
                                 .decoration(TextDecoration.ITALIC, false)));
 

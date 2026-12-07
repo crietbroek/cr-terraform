@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 public final class TerrainSelection {
-    public static final int RADIUS = 10; // !TODO Make this a global constant
+    public static final int RADIUS = TerraformSettings.RADIUS;
 
     public record Column(int x, int z) {}
 

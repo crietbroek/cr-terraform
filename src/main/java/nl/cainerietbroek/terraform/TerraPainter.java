@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Set;
 
 public final class TerraPainter {
-    public static final int RADIUS = 10;
+    public static final int RADIUS = TerraformSettings.RADIUS;
 
     private record Column(int x, int z) {}
 

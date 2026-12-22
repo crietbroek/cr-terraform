@@ -1,0 +1,38 @@
+# created by Caine Rietbroek on 2026-12-22 at 00:54
+# 905263
+name: Check main push
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build plugin
+        run: ./gradlew clean build --no-daemon --stacktrace
+
+      - name: Run terrain merge tests
+        run: |
+          java -cp build/classes/java/main \
+          nl.cainerietbroek.terraform.TerrainMergeTest
